@@ -141,13 +141,17 @@ def pressed_delete():
     print(f'Pressed delete: {first_number}, {operator}, {current_value}, {reset_next}')
 
 def pressed_perc():
-    global current_value
+    global current_value, first_number
 
-    if not current_value == 'err':
-        current_value = int(float(current_value) / 100)
+    if first_number is not None and first_number != 'err' and current_value == '0':
+        first_number = str(float(first_number) / 100)
+        update_label(first_number)
+    elif not current_value == 'err':
+        current_value = str(float(current_value) / 100)
+        update_label(current_value)
     else:
         current_value = 'err'
-    update_label(current_value)
+        update_label(current_value)
     print(f'Pressed percentage: {first_number}, {operator}, {current_value}, {reset_next}')
     
 root = tk.Tk()
