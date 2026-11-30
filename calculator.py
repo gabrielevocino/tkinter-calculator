@@ -131,7 +131,9 @@ def pressed_comma():
 def pressed_delete():
     global current_value
 
-    if not current_value == 'err':
+    if len(current_value) == 1:
+        current_value = '0'
+    elif not current_value == 'err':
         current_value = current_value[:-1]
     else:
         current_value = 'err'
