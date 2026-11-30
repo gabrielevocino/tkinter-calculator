@@ -158,16 +158,16 @@ def clicked_neg():
     if first_number is not None and first_number != 'err' and current_value == '0':
         first_number = float(first_number) * -1
         if int(first_number) == float(first_number):
-            first_number = int(first_number)
+            first_number = str(int(first_number))
         else:
-            first_number = float(first_number)
+            first_number = str(float(first_number))
         update_label(first_number)
     elif not current_value == 'err':
         current_value = float(current_value) * -1
         if int(current_value) == float(current_value):
-            current_value = int(current_value)
+            current_value = str(int(current_value))
         else:
-            current_value = float(current_value)
+            current_value = str(float(current_value))
         update_label(current_value)
     else:
         current_value = 'err'
