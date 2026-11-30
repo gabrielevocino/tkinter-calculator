@@ -43,7 +43,7 @@ def pressed_digit(digit):
         reset_next = False
         update_label('0')
         
-    current_label = label.cget('text')
+    current_value = label.cget('text')
 
     if current_value == '0':
         current_value = digit
@@ -112,12 +112,19 @@ def pressed_equal():
     print(f'Pressed equal: {first_number}, {operator}, {current_value}, {reset_next}')
 
 def pressed_comma():
-    global current_value
+    global current_value, reset_next, operator, first_number
 
-    if not current_value == 'err' and not '.' in current_value:
+    if current_value == 'err':
+        return
+
+    if reset_next and operator is None:
+        current_value = '0.'
+        first_number = None
+        reset_next = False
+    elif '.' not in current_value:
         current_value = current_value + '.'
-    else:
-        current_value = 'err'
+        reset_next = False
+
     update_label(current_value)
     print(f'Pressed comma: {first_number}, {operator}, {current_value}, {reset_next}')
 
@@ -206,7 +213,5 @@ button_comma.grid(row=5, column=2)
 
 button_equal = tk.Button(root, text='=', command= pressed_equal, width=3)
 button_equal.grid(row=5, column=3)
-
-
 
 root.mainloop()
