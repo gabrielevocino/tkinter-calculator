@@ -1,0 +1,1 @@
+è una calcolatrice dio cane
