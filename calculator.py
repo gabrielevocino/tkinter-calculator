@@ -42,8 +42,6 @@ def clicked_digit(digit):
         current_value = '0'
         reset_next = False
         update_label('0')
-        
-    current_value = label.cget('text')
 
     if current_value == '0':
         current_value = digit
@@ -158,10 +156,18 @@ def clicked_neg():
     global current_value, first_number
 
     if first_number is not None and first_number != 'err' and current_value == '0':
-        first_number = str(float(first_number) * -1)
+        first_number = float(first_number) * -1
+        if int(first_number) == float(first_number):
+            first_number = int(first_number)
+        else:
+            first_number = float(first_number)
         update_label(first_number)
     elif not current_value == 'err':
-        current_value = str(float(current_value) * -1)
+        current_value = float(current_value) * -1
+        if int(current_value) == float(current_value):
+            current_value = int(current_value)
+        else:
+            current_value = float(current_value)
         update_label(current_value)
     else:
         current_value = 'err'
