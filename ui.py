@@ -5,6 +5,7 @@ class Calculator:
 
     def __init__(self, root: tk.Tk) -> None:
         self.root = root
+        self.engine = calculator.CalcEngine()
         self.root.title('Calculator')
 
         self.label = tk.Label(root, text='0', anchor='e')
@@ -71,33 +72,33 @@ class Calculator:
         self.button_equal.grid(row=5, column=3)
 
     def clicked_digit(self, digit) -> None:
-        new_text = calculator.clicked_digit(digit)
+        new_text = self.engine.clicked_digit(digit)
         self.label.config(text=new_text)
 
     def clicked_operator(self, op) -> None:
-        new_text = calculator.clicked_operator(op)
+        new_text = self.engine.clicked_operator(op)
         self.label.config(text=new_text)
 
     def clicked_delete(self) -> None:
-        new_text = calculator.clicked_delete()
+        new_text = self.engine.clicked_delete()
         self.label.config(text=new_text)
 
     def cancel(self) -> None:
-        new_text = calculator.cancel()
+        new_text = self.engine.cancel()
         self.label.config(text=new_text)
 
     def clicked_perc(self) -> None:
-        new_text = calculator.clicked_perc()
+        new_text = self.engine.clicked_perc()
         self.label.config(text=new_text)
 
     def clicked_neg(self) -> None:
-        new_text = calculator.clicked_neg()
+        new_text = self.engine.clicked_neg()
         self.label.config(text=new_text)
 
     def clicked_comma(self) -> None:
-        new_text = calculator.clicked_comma()
+        new_text = self.engine.clicked_comma()
         self.label.config(text=new_text)
 
     def clicked_equal(self) -> None:
-        new_text = calculator.clicked_equal()
+        new_text = self.engine.clicked_equal()
         self.label.config(text=new_text)
